@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Satisfy&display=swap');
+
+    body {
+        background: linear-gradient(135deg, #FFD700 0%, #FFF8E7 100%);
+        margin: 0;
+        font-family: 'Montserrat', serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .anniversary-card {
+        background: #fff7efcc;
+        border-radius: 20px;
+        box-shadow: 0 8px 40px 0 #b89e7160;
+        max-width: 600px;
+        padding: 36px 40px 32px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        animation: cardFadeIn 1.2s ease;
+    }
+
+    @keyframes cardFadeIn {
+        0% {
+            transform: translateY(40px) scale(0.95);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    }
+
+    .heart {
+        position: absolute;
+        top: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 80px;
+        z-index: 1;
+        animation: heartBeat 1s infinite alternate;
+        opacity: 0.85;
+    }
+
+    @keyframes heartBeat {
+        0% { transform: translateX(-50%) scale(1);}
+        100% { transform: translateX(-50%) scale(1.08);}
+    }
+
+    .anniversary-card h1 {
+        font-family: 'Satisfy', cursive;
+        color: #c77b47;
+        font-size: 2.55em;
+        margin-bottom: 16px;
+        animation: fadeInDown 1.2s ease;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 16px #ffeabf66, 0 1px 0 #fff7ef;
+    }
+
+    @keyframes fadeInDown {
+        0% {opacity:0; transform: translateY(-18px);}
+        100% {opacity: 1; transform: translateY(0);}
+    }
+
+    .anniversary-card p {
+        color: #7e4c2f;
+        font-size: 1.22em;
+        line-height: 1.75;
+        font-family: 'Georgia', 'Satisfy', 'Montserrat', serif;
+        margin-top: 32px;
+        margin-bottom: 18px;
+        letter-spacing: 0.015em;
+        background: linear-gradient(90deg, #ffe1c6 0%, #fffaf2 100%);
+        border-radius: 10px;
+        padding: 22px 26px;
+        box-shadow: 0 4px 18px #ffeabf44, 0 1px 0 #fff7ef;
+        animation: fadeInText 1.6s 0.3s backwards;
+        text-shadow: 0 1px 8px #ffedce42;
+    }
+
+    @keyframes fadeInText {
+        0% {opacity:0; transform: translateY(24px);}
+        100% {opacity:1; transform: translateY(0);}
+    }
+
+    .signature {
+        display: inline-block;
+        font-family: 'Satisfy', cursive;
+        font-size: 1.25em;
+        color: #ba9242;
+        margin-top: 14px;
+        animation: sparkle 2.2s infinite linear;
+        letter-spacing: 1.5px;
+        background: linear-gradient(90deg, #eec87f 10%, #b38e5d 90%);
+        box-shadow: 0 2px 24px #ffd07c66, 0 1px 0 #fffdf2;
+        transition: background 0.5s, box-shadow 0.5s, color 0.5s, filter 0.4s;
+        filter: drop-shadow(0 1px 8px #eec87f3b);
+        /* Glimmer on hover */
+        cursor: pointer;
+        position: relative;
+        opacity: 0.97;
+        /* For popup surprise effect */
+        z-index: 1;
+        -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes sparkle {
+        0% {filter: brightness(1);}
+        40% {filter: brightness(1.1);}
+        60% {filter: brightness(1.15);}
+        100% {filter: brightness(1);}
+    }
+
+    /* Soft decorative floating hearts */
+    .floating-heart {
+        position: absolute;
+        font-size: 22px;
+        color: #ffcbd7cc;
+        animation: floatUp 3.8s linear infinite;
+        opacity: 0.75;
+    }
+    .floating-heart:nth-child(1) { left: 6%; top: 90%; animation-delay: 0.7s; }
+    .floating-heart:nth-child(2) { left: 84%; top: 92%; font-size:18px; animation-delay: 0.3s;}
+    .floating-heart:nth-child(3) { left: 28%; top: 93%; font-size:28px; animation-delay: 1.2s;}
+    .floating-heart:nth-child(4) { left: 65%; top: 98%; font-size:19px; animation-delay: 1.8s;}
+    .floating-heart:nth-child(5) { left: 50%; top: 96%; font-size:24px; animation-delay: 0.4s;}
+
+    @keyframes floatUp {
+        0% { 
+            transform: translateY(0) scale(1);
+            opacity: 0.9;
+        }
+        80% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-160px) scale(1.24) rotate(-8deg);
+            opacity: 0;
+        }
+    }
+</style>
+
+<div class="anniversary-card">
+    <!-- Cute SVG Heart Decoration -->
+    <svg class="heart" viewBox="0 0 100 90" fill="none">
+        <path d="M 10,30
+                 A 20,20 0 0,1 50,30
+                 A 20,20 0 0,1 90,30
+                 Q 90,60 50,85
+                 Q 10,60 10,30 Z"
+              fill="#FFD700" stroke="#c77b47" stroke-width="2">
+        </path>
+        <path d="M30,25 Q50,8 70,25" fill="none" stroke="#eec87f" stroke-width="3" opacity="0.7"/>
+    </svg>
+    <span class="floating-heart" style="user-select:none;">&#10084;</span>
+    <span class="floating-heart" style="user-select:none;">&#10084;</span>
+    <span class="floating-heart" style="user-select:none;">&#10084;</span>
+    <span class="floating-heart" style="user-select:none;">&#10084;</span>
+    <span class="floating-heart" style="user-select:none;">&#10084;</span>
+    <h1>Happy Anniversary, Hadoto</h1>
+    <p>
+        My dearest Hadoto,<br><br>
+        Another year together, another chapter in our beautiful story. Sometimes I find myself searching for the perfect words to tell you just how deeply I love you—and every year, I realize those words don't exist, because my love for you is truly beyond anything language can capture.<br><br>
+        You are my heart’s peaceful home and my soul’s constant companion. The laughter we share, the memories we create, and the challenges we overcome—each of these moments make me more grateful for you than I was the day before. Your kindness inspires me, your strength uplifts me, and your unwavering support anchors me when skies get rough.<br><br>
+        Thank you for being you—for your patience, your gentleness, and the light you bring into my world. I cherish the little things, like the way you hold my hand, the look in your eyes when you smile, and the comfort I find in your embrace. You are my partner, my love, my very best friend.<br><br>
+        Here's to our journey—filled with joy, laughter, and endless love. I can't wait to spend the rest of my days making memories with you.<br><br>
+        With all my love,<br>
+        <span class="signature">Forever yours</span>
+    </p>
+</div>
+
+<script>
+    // Touch of magic: pulse floating hearts on random intervals
+    const hearts = document.querySelectorAll('.floating-heart');
+    function pulseHeart(el) {
+        el.animate([
+            {transform: 'scale(1)', filter:'brightness(1)'},
+            {transform: 'scale(1.15)', filter:'brightness(1.35)'},
+            {transform: 'scale(1)', filter:'brightness(1)'}
+        ], {
+            duration: 1200 + Math.random() * 900,
+            easing: 'ease-in-out'
+        });
+    }
+    setInterval(() => {
+        const i = Math.floor(Math.random() * hearts.length);
+        pulseHeart(hearts[i]);
+    }, 1800);
+
+    // Optional: Gentle pop-in effect for the signature
+    document.addEventListener('DOMContentLoaded', () => {
+        const sig = document.querySelector('.signature');
+        sig.style.opacity = 0;
+        sig.style.transform = 'scale(0.85)';
+        setTimeout(() => {
+            sig.animate(
+                [
+                    { opacity: 0, transform: 'scale(0.85)'},
+                    { opacity: 1, transform: 'scale(1.08)'},
+                    { opacity: 1, transform: 'scale(1)'}
+                ],
+                { duration: 1100, easing: 'cubic-bezier(.8,-0.16,.34,1.25)', fill: 'forwards'}
+            );
+            sig.style.opacity = 1;
+            sig.style.transform = 'scale(1)';
+        }, 1600);
+    });
+</script>
+</body>
+</html>
